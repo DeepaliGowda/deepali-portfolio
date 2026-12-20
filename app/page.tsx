@@ -1,6 +1,9 @@
-import { DesignSystemPreview } from "@/components/preview/DesignSystemPreview";
+import { Hero } from "@/components/sections/Hero";
 
-// TEMPORARY: Phase 1 design-system preview. Replaced when the Hero is built.
 export default function Home() {
-  return <DesignSystemPreview />;
+  return (
+    <main id="main">
+      <Hero />
+    </main>
+  );
 }

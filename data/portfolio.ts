@@ -21,10 +21,13 @@ export const portfolio = {
     "Portfolio of Deepali M V — a Frontend and React Native developer building scalable, responsive and high-performance digital experiences.",
   availability: "Open to new opportunities",
   hero: {
-    greeting: "Hey, I'm Deepali M V.",
-    headline: ["From ideas to interfaces.", "Built for every screen."],
-    summary:
-      "Frontend & React Native Developer building scalable, responsive and high-performance digital experiences.",
+    heading: "Hi, I'm Deepali.",
+    accent: "I build for every screen.",
+    title: "React Native & Frontend Developer",
+    description:
+      "With 2.5+ years of experience, I build thoughtful, scalable and high-performance applications across mobile and web — bringing together clean code, intuitive design and meaningful user experiences.",
+    primaryCta: { label: "Explore My Work", href: "/#projects" },
+    secondaryCta: { label: "Download Resume" },
   },
   nav: [
     { label: "About", href: "/#about" },

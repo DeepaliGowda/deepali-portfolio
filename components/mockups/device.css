@@ -1,0 +1,305 @@
+/* ---------------------------------------------------------------------------
+   Smartphone device frame. Fixed 300 × 616 design size; scaled with
+   transform by the parent (see PhoneMockup / HeroDeviceScene).
+   Screen colours come from the site's semantic tokens, so the UI follows the
+   theme automatically; only the metal frame has its own light/dark finish.
+   --------------------------------------------------------------------------- */
+.device {
+  --metal-1: #f4f1f7;
+  --metal-2: #b9b1c4;
+  --metal-3: #8f869c;
+  --metal-4: #e3dfe9;
+  --bezel: #0d0c10;
+  --card-a: #9a80b3;
+  --card-b: #6d5289;
+  --credit: #3d8b66;
+  --debit: var(--ink);
+
+  position: relative;
+  width: 300px;
+  height: 616px;
+  padding: 4px;
+  border-radius: 54px;
+  background:
+    linear-gradient(
+      135deg,
+      var(--metal-1) 0%,
+      var(--metal-2) 22%,
+      var(--metal-4) 46%,
+      var(--metal-3) 72%,
+      var(--metal-1) 100%
+    );
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.55),
+    inset 0 0 3px 1px rgb(0 0 0 / 0.22),
+    0 1px 1px rgb(0 0 0 / 0.1),
+    0 28px 40px -18px rgb(36 33 42 / 0.45),
+    0 60px 80px -40px rgb(36 33 42 / 0.4);
+}
+
+.dark .device {
+  --metal-1: #6a6475;
+  --metal-2: #38333f;
+  --metal-3: #26222c;
+  --metal-4: #55505e;
+  --bezel: #050407;
+  --card-a: #8a6fa6;
+  --card-b: #5d4577;
+  --credit: #6fcf9f;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    inset 0 0 3px 1px rgb(0 0 0 / 0.5),
+    0 28px 40px -18px rgb(0 0 0 / 0.7),
+    0 60px 80px -40px rgb(0 0 0 / 0.7);
+}
+
+/* Side buttons */
+.device::before,
+.device::after,
+.device .device-btn {
+  content: "";
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--metal-3), var(--metal-1), var(--metal-3));
+}
+.device::before {
+  /* power */
+  right: -2.5px;
+  top: 170px;
+  height: 78px;
+}
+.device::after {
+  /* action button */
+  left: -2.5px;
+  top: 112px;
+  height: 26px;
+}
+.device .device-btn {
+  left: -2.5px;
+  height: 46px;
+}
+.device .device-btn.vol-up {
+  top: 158px;
+}
+.device .device-btn.vol-down {
+  top: 214px;
+}
+
+.device-bezel {
+  position: relative;
+  height: 100%;
+  padding: 6px;
+  border-radius: 50px;
+  background: var(--bezel);
+}
+
+.device-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 44px;
+  background: var(--page);
+  color: var(--ink);
+  isolation: isolate;
+}
+
+/* Soft diagonal glass reflection */
+.device-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgb(255 255 255 / 0.1) 0%,
+    rgb(255 255 255 / 0.03) 28%,
+    transparent 42%
+  );
+}
+
+.device-island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  z-index: 30;
+  width: 88px;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+}
+.device-island::after {
+  /* camera lens */
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2a2f4a, #07080f 70%);
+}
+
+.device-home-indicator {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  z-index: 30;
+  width: 104px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--ink);
+  opacity: 0.75;
+}
+
+/* Hide scrollbars inside the mock app */
+.device-scroll {
+  scrollbar-width: none;
+}
+.device-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Screen transition */
+@keyframes screen-enter {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.screen-enter {
+  animation: screen-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Idle float + tilt layers (applied by FloatingTilt) */
+@keyframes device-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes device-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.device-float {
+  animation:
+    device-enter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both,
+    device-float 7s ease-in-out 1.4s infinite;
+  transform-origin: 50% 100%;
+}
+.device-tilt {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform-origin: 50% 100%;
+  /* resting pose: slight turn toward the copy, plus cursor offset */
+  transform: rotateX(calc(3deg + var(--tilt-x))) rotateY(calc(-11deg + var(--tilt-y))) rotateZ(1.5deg);
+  transition: transform 0.35s ease-out;
+}
+
+/* ---------------------------------------------------------------------------
+   Hero scene: everything is sized from --ps (phone scale) so proportions hold.
+   Scene design size: 560 × 704 (phone 300 × 616 standing on a 520px pedestal).
+   --------------------------------------------------------------------------- */
+.hero-scene {
+  --ps: 0.8;
+  position: relative;
+  width: calc(var(--ps) * 560px);
+  height: calc(var(--ps) * 704px);
+  /* centre even when wider than the column (small screens clip the transparent edges) */
+  left: 50%;
+  translate: -50% 0;
+}
+@media (min-width: 640px) {
+  .hero-scene {
+    --ps: 0.9;
+  }
+}
+@media (min-width: 768px) {
+  .hero-scene {
+    --ps: 1;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-scene {
+    --ps: 0.76;
+  }
+}
+@media (min-width: 1280px) {
+  .hero-scene {
+    --ps: 0.94;
+  }
+}
+@media (min-width: 1536px) {
+  .hero-scene {
+    --ps: 1;
+  }
+}
+
+.hero-scene > * {
+  position: absolute;
+}
+.scene-leaves {
+  left: 0;
+  top: calc(var(--ps) * 110px);
+  width: 100%;
+  opacity: 0.95;
+}
+.dark .scene-leaves {
+  opacity: 0.32;
+}
+.scene-floor-shadow {
+  left: 50%;
+  top: calc(var(--ps) * 640px);
+  width: calc(var(--ps) * 470px);
+  height: calc(var(--ps) * 56px);
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(60 45 75 / 0.28), transparent);
+  filter: blur(6px);
+}
+.dark .scene-floor-shadow {
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+}
+.scene-pedestal {
+  left: calc(var(--ps) * 20px);
+  top: calc(var(--ps) * 529px);
+  width: calc(var(--ps) * 520px);
+}
+.scene-contact-shadow {
+  left: 50%;
+  top: calc(var(--ps) * 586px);
+  width: calc(var(--ps) * 270px);
+  height: calc(var(--ps) * 40px);
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(36 33 42 / 0.5), transparent);
+  filter: blur(4px);
+}
+.dark .scene-contact-shadow {
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), transparent);
+}
+.scene-phone {
+  left: calc(50% - var(--ps) * 150px);
+  top: 0;
+  width: 300px;
+  height: 616px;
+  transform: scale(var(--ps));
+  transform-origin: 0 0;
+}
