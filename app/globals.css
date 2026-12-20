@@ -1,26 +1,307 @@
 @import "tailwindcss";
 
+/* Theme switching is class based (next-themes sets `class="dark"` on <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* -------------------------------------------------------------------------
+   Design tokens — semantic, theme aware.
+   Light is the default. Dark is a hand-tuned palette, not an inversion.
+   ------------------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --page: #faf7f4;
+  --subtle: #f5f0ed;
+  --surface: #ffffff;
+  --ink: #24212a;
+  --muted: #6f6875;
+  --accent: #8f75a8; /* decorative / large italic display text */
+  --action: #765b91; /* buttons + text links (AA on page bg) */
+  --action-hover: #66497f;
+  --action-fg: #ffffff;
+  --accent-soft: #e8dcef;
+  --line: #e6dfe5;
+
+  /* Fluid spacing system */
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 1.5rem); /* mobile 20–24 */
+  --content-max: 1280px;
+  --section-y: clamp(4rem, 2.6rem + 5.6vw, 6rem); /* mobile 64–80 → tablet */
+
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gutter: clamp(2rem, 0.5rem + 3.5vw, 3rem); /* tablet 32–48 */
+    --section-y: clamp(6.25rem, 4rem + 4vw, 7.5rem);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (min-width: 1100px) {
+  :root {
+    --gutter: clamp(4rem, 1rem + 4.2vw, 6rem); /* desktop 64–96 */
+    --section-y: clamp(7.5rem, 5rem + 3vw, 8.75rem); /* 120–140 */
+  }
+}
+
+.dark {
+  --page: #1c1920;
+  --subtle: #24202a;
+  --surface: #2a2530;
+  --ink: #f5f0ea;
+  --muted: #b9b0bf;
+  --accent: #c3a6dd;
+  --action: #c3a6dd;
+  --action-hover: #d3bbe7;
+  --action-fg: #1c1920;
+  --accent-soft: #382d43;
+  --line: #3c3543;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-subtle: var(--subtle);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-fg: var(--action-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --spacing-section: var(--section-y);
+  --spacing-gutter: var(--gutter);
+}
+
+/* -------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem; /* room for the sticky nav added later */
+  }
+
+  body {
+    background-color: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* Headings: expressive serif, regular weight, with italic accent phrases */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 1.7rem + 3.6vw, 4.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+  h2 {
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    line-height: 1.2;
+  }
+  h4 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  /* Selected phrase in italic serif + accent colour */
+  :is(h1, h2, h3, h4) em,
+  .italic-accent {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--action);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: color-mix(in srgb, var(--action) 40%, transparent);
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+  a:hover {
+    color: var(--action-hover);
+    text-decoration-color: currentColor;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  /* Accessible, consistent focus ring (keyboard only) */
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Reusable component classes
+   ------------------------------------------------------------------------- */
+@layer components {
+  /* Small numbered section label, e.g. "01 / About" */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .lead {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem; /* 44px touch target */
+    padding: 0 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--action);
+    color: var(--action-fg);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--action-hover);
+    color: var(--action-fg);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: color-mix(in srgb, var(--ink) 70%, transparent);
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: var(--accent-soft);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--action);
+    padding: 0 0.5rem;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    color: var(--action-hover);
+    background: var(--accent-soft);
+  }
+
+  /* Text link with arrow, e.g. "View Case Study ↗" */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  /* Tech / category chip */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.375rem;
+    background: var(--accent-soft);
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Motion
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile menu entrance (disabled automatically under reduced motion) */
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-enter {
+  animation: menu-enter 0.25s ease-out;
 }
