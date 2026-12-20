@@ -254,6 +254,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
+    min-height: 2.75rem; /* touch-friendly */
     font-size: 0.875rem;
     font-weight: 500;
   }
@@ -265,7 +266,7 @@
     padding: 0.25rem 0.75rem;
     border-radius: 0.375rem;
     background: var(--accent-soft);
-    color: var(--muted);
+    color: color-mix(in srgb, var(--ink) 75%, var(--accent-soft));
     font-size: 0.75rem;
     line-height: 1.3;
   }
@@ -321,4 +322,48 @@
 .reveal {
   animation: reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--reveal-delay, 0ms);
+}
+
+/* Scroll-triggered reveal: pure CSS, progressive enhancement (content is simply visible
+   in browsers without scroll-driven animations, and for reduced-motion users). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      /* --i staggers siblings by shifting where each one's reveal starts */
+      animation-range: entry calc(var(--i, 0) * 8%) entry calc(40% + var(--i, 0) * 8%);
+    }
+  }
+}
+
+/* Gentle theme cross-fade on structural surfaces only (components keep their own transitions).
+   Suppressed for reduced motion by the global rule above. */
+body,
+header,
+section,
+footer,
+article {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+
+/* Project showcase: the visual eases up slightly on hover/focus-within */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .project-visual-wrap {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group\/project:hover .project-visual-wrap,
+  .group\/project:focus-within .project-visual-wrap {
+    transform: scale(1.025);
+  }
+}
+
+@media print {
+  .scroll-reveal,
+  .reveal {
+    animation: none !important;
+  }
 }

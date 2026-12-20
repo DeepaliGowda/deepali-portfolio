@@ -34,6 +34,14 @@ export function Button(props: AsLink | AsButton) {
 
   if ("href" in rest && rest.href !== undefined) {
     const { href, ...anchorProps } = rest as Omit<AsLink, keyof Common>;
+    // Files (downloads / PDFs) are plain anchors: next/link would try to prefetch them as routes.
+    if (anchorProps.download !== undefined) {
+      return (
+        <a href={href} className={classes} {...anchorProps}>
+          {content}
+        </a>
+      );
+    }
     if (/^(https?:)?\/\//.test(href)) {
       return (
         <a href={href} className={classes} target="_blank" rel="noopener noreferrer" {...anchorProps}>

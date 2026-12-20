@@ -8,7 +8,7 @@ export function Logo({ className }: { className?: string }) {
       href="/"
       aria-label={`${portfolio.name} — home`}
       className={cn(
-        "font-display text-[1.65rem] leading-none text-ink no-underline hover:text-ink",
+        "inline-flex min-h-11 items-center font-display text-[1.65rem] leading-none text-ink no-underline hover:text-ink",
         className,
       )}
     >

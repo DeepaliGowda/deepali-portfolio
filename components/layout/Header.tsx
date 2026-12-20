@@ -51,7 +51,7 @@ export function Header() {
                       href={link.href}
                       aria-current={isActive ? "location" : undefined}
                       className={cn(
-                        "relative inline-block py-2 text-[0.8125rem] no-underline transition-colors",
+                        "relative inline-block py-3 text-[0.8125rem] no-underline transition-colors",
                         isActive ? "text-ink" : "text-muted hover:text-ink",
                         "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-accent after:transition-transform after:duration-300",
                         isActive ? "after:scale-x-100" : "after:scale-x-0",

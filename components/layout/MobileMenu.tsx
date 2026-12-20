@@ -101,7 +101,7 @@ export function MobileMenu({
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
                       "flex min-h-14 items-center justify-between font-display text-2xl no-underline",
-                      isActive ? "text-accent" : "text-ink hover:text-accent",
+                      isActive ? "text-action" : "text-ink hover:text-action",
                     )}
                   >
                     {link.label}
