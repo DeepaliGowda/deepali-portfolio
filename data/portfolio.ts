@@ -26,7 +26,7 @@ export const portfolio = {
     accent: "I build for every screen.",
     title: "React Native & Frontend Developer",
     description:
-      "With 2.5+ years of experience, I build thoughtful, scalable and high-performance applications across mobile and web — bringing together clean code, intuitive design and meaningful user experiences.",
+      "With 3+ years of experience, I build thoughtful, scalable and high-performance applications across mobile and web — bringing together clean code, intuitive design and meaningful user experiences.",
     primaryCta: { label: "Explore My Work", href: "/#projects" },
     secondaryCta: { label: "Download Resume" },
   },
@@ -49,7 +49,7 @@ export const portfolio = {
     { label: "Contact", href: "/#contact" },
   ] satisfies NavLink[],
   highlights: [
-    { icon: "experience", value: "2.5+ Years", label: "of Experience" },
+    { icon: "experience", value: "3+ Years", label: "of Experience" },
     { icon: "platforms", value: "Web, Android & iOS", label: "Development" },
     { icon: "production", value: "Production-Grade", label: "Applications" },
     { icon: "ownership", value: "End-to-End", label: "Feature Development" },
@@ -70,8 +70,8 @@ export const portfolio = {
   ] satisfies Education[],
   contact: {
     email: "mvdeepali2001@gmail.com",
-    // PLACEHOLDER — the PDF is not in /public/resume yet; add it at this path.
-    resumeUrl: "/resume/deepali-mv-resume.pdf",
+    // Served from public/resume/.
+    resumeUrl: "/resume/Deepali_MV_Resume.pdf",
     location: "Bengaluru, India — Open to remote opportunities.",
     linkedin: "https://www.linkedin.com/in/deepali-m-v-07-/",
     github: "https://github.com/DeepaliGowda",
