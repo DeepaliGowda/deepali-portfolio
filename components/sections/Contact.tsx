@@ -32,7 +32,7 @@ export function Contact() {
         <div>
           <SectionHeading
             id="contact-title"
-            eyebrow="05 / Contact"
+            eyebrow="06 / Contact"
             title={
               <>
                 Let&apos;s build <em>something meaningful.</em>

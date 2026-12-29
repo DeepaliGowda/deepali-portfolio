@@ -1,6 +1,7 @@
 import { portfolio } from "@/data/portfolio";
 import { siteDescription, siteUrl } from "@/lib/site";
 import { Contact } from "@/components/sections/Contact";
+import { EngineeringExpertise } from "@/components/sections/EngineeringExpertise";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
 import { Experience } from "@/components/sections/Experience";
@@ -47,6 +48,7 @@ export default function Home() {
       <About />
       <Experience />
       <Projects />
+      <EngineeringExpertise />
       <Skills />
       <Contact />
     </main>

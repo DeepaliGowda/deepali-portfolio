@@ -5,7 +5,16 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
-import { BlockList, Blocks, CaseStudySection } from "@/components/projects/CaseStudyBlocks";
+import {
+  ArchitectureDiagram,
+  CaseStudySection,
+  ChallengeList,
+  ContributionList,
+  DashList,
+  InfoStrip,
+  Prose,
+} from "@/components/projects/CaseStudyBlocks";
+import { CaseStudyNav } from "@/components/projects/CaseStudyNav";
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
 import { Button } from "@/components/ui/Button";
 import { getNextProject, getProject, projects } from "@/data/projects";
@@ -53,18 +62,46 @@ export default function CaseStudyPage({ params }: { params: Promise<Params> }) {
   );
 }
 
+/** Drafts (unconfirmed content) are visible while running `next dev`, never in production. */
+const SHOW_DRAFTS = process.env.NODE_ENV === "development";
+
 async function CaseStudy({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
 
-  const { title, kind, context, tagline, description, stack, liveUrl, caseStudy: cs } = project;
+  const { title, kind, context, tagline, description, stack, liveUrl, sourceUrl, caseStudy: cs } = project;
   const next = getNextProject(slug);
   const professional = context === "Professional";
 
+  const architecture = cs.architecture ?? (SHOW_DRAFTS ? cs.pending?.architecture : undefined);
+  const architectureIsDraft = !cs.architecture && Boolean(architecture);
+  const performance = cs.performance ?? (SHOW_DRAFTS ? cs.pending?.performance : undefined);
+  const performanceIsDraft = !cs.performance && Boolean(performance);
+
+  const info = [
+    { label: "My role", value: cs.info.role },
+    { label: "Project type", value: `${context} project` },
+    cs.info.platforms ? { label: "Platform", value: cs.info.platforms } : null,
+    { label: cs.info.company ? "Company" : "Built", value: cs.info.company ?? "Independently" },
+  ].filter((i): i is { label: string; value: string } => i !== null);
+
+  // Sections render only when they have content. Order follows the case-study structure.
+  const sections = [
+    cs.overview?.length && { id: "overview", title: "Overview" },
+    cs.problem && { id: "problem", title: "The problem" },
+    cs.solution?.length && { id: "solution", title: "The solution" },
+    cs.contributions?.length && { id: "contributions", title: "My contributions" },
+    cs.features?.length && { id: "features", title: "Key features" },
+    architecture && { id: "architecture", title: "Technical architecture" },
+    cs.challenges?.length && { id: "challenges", title: "Challenges & solutions" },
+    performance?.length && { id: "performance", title: "Performance" },
+    cs.outcomes?.length && { id: "outcomes", title: "Outcomes & learnings" },
+  ].filter(Boolean) as { id: string; title: string }[];
+
   return (
     <main id="main" tabIndex={-1} className="outline-none">
-      {/* Header */}
+      {/* Introduction */}
       <Section className="pb-10 pt-10 md:pb-14 md:pt-14" labelledBy="case-title">
         <Link
           href="/#projects"
@@ -73,29 +110,34 @@ async function CaseStudy({ params }: { params: Promise<Params> }) {
           <ArrowLeft className="size-4" aria-hidden /> Back to projects
         </Link>
 
-        <p className="mt-8 text-[0.8125rem] text-action">
-          {kind}
-          <span aria-hidden className="mx-2 text-muted">
-            •
-          </span>
-          <span className="text-muted">{context}</span>
-        </p>
+        <p className="mt-8 text-[0.8125rem] text-action">{cs.category ?? kind}</p>
         <h1 id="case-title" className="mt-4 max-w-4xl text-[clamp(2.75rem,1.7rem+4.6vw,5.75rem)] leading-[1.04]">
           {title}
         </h1>
-        {tagline ? <p className="mt-4 font-display text-2xl italic text-accent md:text-3xl">{tagline}</p> : null}
+        {tagline ? <p className="mt-4 max-w-3xl font-display text-2xl italic text-action md:text-3xl">{tagline}</p> : null}
         <p className="lead mt-8 max-w-2xl">{description}</p>
 
-        {liveUrl ? (
-          <div className="mt-8">
-            <Button href={liveUrl} arrow>
-              Live Demo
-            </Button>
+        {liveUrl || sourceUrl ? (
+          <div className="mt-8 flex flex-wrap gap-3">
+            {liveUrl ? (
+              <Button href={liveUrl} arrow>
+                Live Demo
+              </Button>
+            ) : null}
+            {sourceUrl ? (
+              <Button href={sourceUrl} variant="outline" arrow>
+                Source Code
+              </Button>
+            ) : null}
           </div>
         ) : null}
+
+        <div className="mt-12">
+          <InfoStrip items={info} stack={stack} />
+        </div>
       </Section>
 
-      {/* Large device mockup */}
+      {/* Application showcase */}
       <Container>
         <div className="relative flex justify-center overflow-hidden rounded-2xl border border-line bg-accent-soft/45 px-4 py-10 md:py-16">
           <div
@@ -109,66 +151,70 @@ async function CaseStudy({ params }: { params: Promise<Params> }) {
 
       {/* Content */}
       <Section>
-        <div className="flex flex-col gap-14 md:gap-20">
-          <CaseStudySection id="overview" title="Overview">
-            <div className="space-y-4 text-muted">
-              <p className="lead">{description}</p>
-            </div>
-            <Blocks blocks={cs.overview} className="mt-4" />
-          </CaseStudySection>
+        <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_11rem] xl:gap-12">
+          <div className="contents xl:order-1 xl:col-start-2 xl:row-start-1 xl:block">
+            <CaseStudyNav items={sections} />
+          </div>
+          <div className="mt-10 flex flex-col gap-14 md:gap-20 xl:col-start-1 xl:row-start-1 xl:mt-0">
+            {cs.overview?.length ? (
+              <CaseStudySection id="overview" title="Overview">
+                <Prose paragraphs={cs.overview} />
+              </CaseStudySection>
+            ) : null}
 
-          <CaseStudySection id="role" title="My role & responsibilities">
-            <Blocks blocks={cs.role} />
-            <h3 className="eyebrow mb-4 mt-8">Responsibilities</h3>
-            <BlockList blocks={cs.responsibilities} />
-          </CaseStudySection>
+            {cs.problem ? (
+              <CaseStudySection id="problem" title="The problem">
+                {cs.problem.intro?.length ? <Prose paragraphs={cs.problem.intro} /> : null}
+                {cs.problem.points?.length ? (
+                  <div className="mt-5">
+                    <DashList items={cs.problem.points} />
+                  </div>
+                ) : null}
+              </CaseStudySection>
+            ) : null}
 
-          <CaseStudySection id="stack" title="Technology stack">
-            <ul aria-label="Technologies" className="flex flex-wrap gap-2">
-              {stack.map((tech) => (
-                <li key={tech} className="chip">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          </CaseStudySection>
+            {cs.solution?.length ? (
+              <CaseStudySection id="solution" title="The solution">
+                <Prose paragraphs={cs.solution} />
+              </CaseStudySection>
+            ) : null}
 
-          <CaseStudySection id="problem" title="The problem">
-            <Blocks blocks={cs.problem} />
-          </CaseStudySection>
+            {cs.contributions?.length ? (
+              <CaseStudySection id="contributions" title="My contributions" wide>
+                <ContributionList items={cs.contributions} />
+              </CaseStudySection>
+            ) : null}
 
-          <CaseStudySection id="solution" title="The solution">
-            <Blocks blocks={cs.solution} />
-          </CaseStudySection>
+            {cs.features?.length ? (
+              <CaseStudySection id="features" title="Key features">
+                <DashList items={cs.features} columns />
+              </CaseStudySection>
+            ) : null}
 
-          <CaseStudySection id="features" title="Key features">
-            <BlockList blocks={cs.features} />
-          </CaseStudySection>
+            {architecture ? (
+              <CaseStudySection id="architecture" title="Technical architecture" wide draft={architectureIsDraft}>
+                <ArchitectureDiagram architecture={architecture} />
+              </CaseStudySection>
+            ) : null}
 
-          <CaseStudySection id="implementation" title="Technical implementation">
-            <Blocks blocks={cs.implementation} />
-          </CaseStudySection>
+            {cs.challenges?.length ? (
+              <CaseStudySection id="challenges" title="Challenges & solutions" wide>
+                <ChallengeList challenges={cs.challenges} />
+              </CaseStudySection>
+            ) : null}
 
-          <CaseStudySection id="challenges" title="Technical challenges & solutions">
-            <ul className="space-y-8">
-              {cs.challenges.map((c, i) => (
-                <li key={i} className="space-y-3">
-                  <h3 className="eyebrow">Challenge {String(i + 1).padStart(2, "0")}</h3>
-                  <Blocks blocks={[c.challenge]} />
-                  <h3 className="eyebrow pt-2">Solution</h3>
-                  <Blocks blocks={[c.solution]} />
-                </li>
-              ))}
-            </ul>
-          </CaseStudySection>
+            {performance?.length ? (
+              <CaseStudySection id="performance" title="Performance" draft={performanceIsDraft}>
+                <DashList items={performance} />
+              </CaseStudySection>
+            ) : null}
 
-          <CaseStudySection id="performance" title="Performance considerations">
-            <Blocks blocks={cs.performance} />
-          </CaseStudySection>
-
-          <CaseStudySection id="outcomes" title="Outcomes & learnings">
-            <Blocks blocks={cs.outcomes} />
-          </CaseStudySection>
+            {cs.outcomes?.length ? (
+              <CaseStudySection id="outcomes" title="Outcomes & learnings">
+                <Prose paragraphs={cs.outcomes} />
+              </CaseStudySection>
+            ) : null}
+          </div>
         </div>
       </Section>
 

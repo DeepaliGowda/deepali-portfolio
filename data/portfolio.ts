@@ -30,16 +30,69 @@ export const portfolio = {
     primaryCta: { label: "Explore My Work", href: "/#projects" },
     secondaryCta: { label: "Download Resume" },
   },
+  /** Personal details kept in one place. Only some are displayed on the About section. */
+  profile: {
+    profession: "Frontend & React Native Developer",
+    location: "Bengaluru, India",
+    experience: "3+ years",
+    preferredOpportunities: "Mobile Application Development and Frontend Engineering",
+    workPreferences: "Bengaluru and Remote",
+  },
   about: {
+    eyebrow: "01 / About me",
+    title: "Curious by nature.",
+    accent: "Developer by choice.",
     paragraphs: [
-      "I'm a Frontend and React Native Developer passionate about building digital products that are not only visually appealing but also performant, scalable and easy to use.",
-      "Currently, I work in the fintech domain, developing banking applications for both customers and banking professionals.",
-      "My experience spans cross-platform mobile development, responsive web applications, REST API integrations, state management and application performance optimization.",
-      "I enjoy taking ownership of features, solving challenging problems and collaborating with teams to deliver meaningful products.",
-      "Beyond my professional work, I enjoy building personal projects and exploring new technologies.",
+      "Hi, I'm Deepali — a Frontend and React Native Developer based in Bengaluru, India.",
+      "What I enjoy most about software development is the process of turning complex problems into experiences that feel simple, intuitive and useful.",
+      "Over the past 3+ years, I've worked across web and mobile platforms, contributing to production-grade fintech applications and developing personal projects that solve everyday problems.",
+      "While my journey began with web development, I've developed a strong interest in mobile engineering and the unique challenges of building experiences across different devices, platforms and network conditions.",
+      "I care about more than how an application looks. I care about how it works, how it performs and how easily it can evolve over time.",
+      "For me, development is a continuous learning process — exploring new ideas, improving the way I write code and becoming a better engineer with every project.",
     ],
+    statement: "Always learning. Always building.",
+    /**
+     * Optional personal photograph. Leave undefined to show the workspace illustration.
+     * Add the file under /public/assets/about and set e.g.
+     * { src: "/assets/about/deepali.webp", alt: "Portrait of Deepali", width: 1000, height: 1250 }
+     */
+    photo: undefined as { src: string; alt: string; width: number; height: number } | undefined,
     imageAlt:
       "A calm desk still life with a laptop, a ceramic vase and sprigs of lavender in front of an arched wall.",
+    values: {
+      title: "What matters to me.",
+      items: [
+        {
+          icon: "code",
+          title: "Clean Code",
+          body: "I believe good code should be understandable, reusable and easy to maintain — not just functional.",
+        },
+        {
+          icon: "design",
+          title: "Thoughtful Design",
+          body: "I value interfaces that feel intuitive and purposeful, where every interaction contributes to a better user experience.",
+        },
+        {
+          icon: "learning",
+          title: "Continuous Learning",
+          body: "Technology constantly evolves, and I enjoy exploring new approaches, challenging what I already know and improving my engineering skills.",
+        },
+      ],
+    },
+    interests: {
+      title: "Currently exploring.",
+      description:
+        "I'm particularly interested in understanding how modern mobile applications are engineered, optimized and delivered at scale.",
+      items: [
+        "Advanced React Native architecture",
+        "Mobile application performance",
+        "Offline-first application development",
+        "Frontend system design",
+        "Scalable application architecture",
+        "Modern mobile development workflows",
+      ],
+    },
+    educationTitle: "Academic background.",
   },
   nav: [
     { label: "About", href: "/#about" },
