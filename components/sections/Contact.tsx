@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { MapPin } from "lucide-react";
 import { CopyEmailButton } from "@/components/contact/CopyEmailButton";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
@@ -7,7 +6,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { portfolio } from "@/data/portfolio";
 
-const { contact, availability } = portfolio;
+const { contact, availability, profile } = portfolio;
 
 const rows = [
   { label: "Email", value: contact.email, href: `mailto:${contact.email}`, icon: null },
@@ -38,23 +37,39 @@ export function Contact() {
                 Let&apos;s build <em>something meaningful.</em>
               </>
             }
-            description="I'm currently exploring new opportunities in mobile and frontend development. Whether you're hiring for your engineering team, building an exciting product or simply want to connect, I'd love to hear from you."
+            description={contact.description}
           />
 
-          <div className="scroll-reveal mt-10 space-y-3 text-[0.9375rem]">
-            <p className="flex items-center gap-3 text-ink">
-              <span className="relative flex size-2" aria-hidden>
-                <span className="size-2 rounded-full bg-accent" />
-              </span>
-              {availability}.
-            </p>
-            <p className="flex items-start gap-3 text-muted">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-              {contact.location}
-            </p>
-          </div>
+          {/* Compact professional information */}
+          <dl className="scroll-reveal mt-10 grid max-w-2xl gap-x-8 gap-y-5 text-[0.9375rem] sm:grid-cols-3">
+            <div className="sm:col-span-3">
+              <dt className="eyebrow">Preferred roles</dt>
+              <dd className="mt-1.5 text-ink">{contact.preferredRoles.join(" · ")}</dd>
+            </div>
+            <div>
+              <dt className="eyebrow">Location</dt>
+              <dd className="mt-1.5 text-ink">{profile.location}</dd>
+            </div>
+            <div>
+              <dt className="eyebrow">Work preference</dt>
+              <dd className="mt-1.5 text-ink">{profile.workPreferences}</dd>
+            </div>
+            <div>
+              <dt className="eyebrow">Availability</dt>
+              <dd className="mt-1.5 flex items-center gap-2 text-ink">
+                <span aria-hidden className="size-2 rounded-full bg-[#4fa57a]" />
+                {availability}
+              </dd>
+            </div>
+            {contact.noticePeriod ? (
+              <div>
+                <dt className="eyebrow">Notice period</dt>
+                <dd className="mt-1.5 text-ink">{contact.noticePeriod}</dd>
+              </div>
+            ) : null}
+          </dl>
 
-          <dl className="scroll-reveal mt-10 max-w-xl border-t border-line">
+          <dl className="scroll-reveal mt-12 max-w-xl border-t border-line">
             {rows.map((row) => (
               <div
                 key={row.label}

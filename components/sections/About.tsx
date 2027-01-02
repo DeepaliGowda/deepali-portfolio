@@ -5,7 +5,7 @@ import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { portfolio } from "@/data/portfolio";
 
-const { about, education, profile } = portfolio;
+const { about, education } = portfolio;
 
 const valueIcons: Record<(typeof about.values.items)[number]["icon"], ReactNode> = {
   code: <Code2 className="size-6" strokeWidth={1.25} />,
@@ -44,18 +44,6 @@ export function About() {
           <p className="scroll-reveal mt-10 max-w-xl font-display text-[1.5rem] italic leading-snug text-accent md:text-[1.75rem]">
             {about.statement}
           </p>
-
-          {/* Only what the hero and contact sections don't already say */}
-          <dl className="scroll-reveal mt-10 grid max-w-xl gap-x-10 gap-y-5 border-t border-line pt-6 sm:grid-cols-2">
-            <div>
-              <dt className="eyebrow">Looking for</dt>
-              <dd className="mt-1.5 text-[0.9375rem] text-ink">{profile.preferredOpportunities}</dd>
-            </div>
-            <div>
-              <dt className="eyebrow">Work preference</dt>
-              <dd className="mt-1.5 text-[0.9375rem] text-ink">{profile.workPreferences}</dd>
-            </div>
-          </dl>
         </div>
 
         {/* Arch-shaped image: workspace illustration by default, optional personal photograph */}
@@ -111,29 +99,6 @@ export function About() {
               </span>
               <h4 className="mt-5 text-xl">{item.title}</h4>
               <p className="mt-3 text-[0.9375rem] text-muted">{item.body}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Currently exploring */}
-      <div className="mt-20 grid gap-8 border-t border-line pt-12 md:mt-28 md:grid-cols-[1fr_1.2fr] md:gap-16">
-        <div className="scroll-reveal">
-          <h3 id="interests-title" className="text-2xl md:text-3xl">
-            {about.interests.title}
-          </h3>
-          <p className="mt-4 max-w-md text-[0.9375rem] text-muted">{about.interests.description}</p>
-        </div>
-        <ul
-          aria-labelledby="interests-title"
-          className="scroll-reveal grid content-start gap-x-10 gap-y-3 text-ink sm:grid-cols-2"
-        >
-          {about.interests.items.map((item) => (
-            <li
-              key={item}
-              className="relative pl-5 before:absolute before:left-0 before:top-[0.8em] before:h-px before:w-2.5 before:bg-accent"
-            >
-              {item}
             </li>
           ))}
         </ul>

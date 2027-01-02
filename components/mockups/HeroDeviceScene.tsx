@@ -59,10 +59,6 @@ export function HeroDeviceScene() {
           </FloatingTilt>
         </div>
       </div>
-
-      <figcaption className="eyebrow mt-3 text-center">
-        Illustrative demo · fictional data
-      </figcaption>
     </figure>
   );
 }

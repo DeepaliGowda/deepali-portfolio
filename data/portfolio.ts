@@ -17,33 +17,32 @@ export type Education = {
 export const portfolio = {
   name: "Deepali M V",
   brand: "deepali.",
-  role: "Frontend & React Native Developer",
+  role: "React Native & Frontend Developer",
   description:
-    "Portfolio of Deepali M V — a Frontend and React Native developer building scalable, responsive and high-performance digital experiences.",
+    "Portfolio of Deepali M V — a React Native and Frontend Developer building scalable, reliable and high-performance mobile and web applications.",
   availability: "Open to new opportunities",
   hero: {
     heading: "Hi, I'm Deepali.",
-    accent: "I build for every screen.",
     title: "React Native & Frontend Developer",
     description:
-      "With 3+ years of experience, I build thoughtful, scalable and high-performance applications across mobile and web — bringing together clean code, intuitive design and meaningful user experiences.",
+      "I'm a React Native and Frontend Developer with 3+ years of experience building scalable mobile and web applications. My work focuses on creating reliable, high-performance digital experiences through thoughtful interfaces, clean architecture and practical engineering.",
     primaryCta: { label: "Explore My Work", href: "/#projects" },
     secondaryCta: { label: "Download Resume" },
   },
   /** Personal details kept in one place. Only some are displayed on the About section. */
   profile: {
-    profession: "Frontend & React Native Developer",
+    profession: "React Native & Frontend Developer",
     location: "Bengaluru, India",
     experience: "3+ years",
     preferredOpportunities: "Mobile Application Development and Frontend Engineering",
-    workPreferences: "Bengaluru and Remote",
+    workPreferences: "Bengaluru / Remote",
   },
   about: {
     eyebrow: "01 / About me",
     title: "Curious by nature.",
     accent: "Developer by choice.",
     paragraphs: [
-      "Hi, I'm Deepali — a Frontend and React Native Developer based in Bengaluru, India.",
+      "Hi, I'm Deepali — a React Native and Frontend Developer based in Bengaluru, India.",
       "What I enjoy most about software development is the process of turning complex problems into experiences that feel simple, intuitive and useful.",
       "Over the past 3+ years, I've worked across web and mobile platforms, contributing to production-grade fintech applications and developing personal projects that solve everyday problems.",
       "While my journey began with web development, I've developed a strong interest in mobile engineering and the unique challenges of building experiences across different devices, platforms and network conditions.",
@@ -102,10 +101,10 @@ export const portfolio = {
     { label: "Contact", href: "/#contact" },
   ] satisfies NavLink[],
   highlights: [
-    { icon: "experience", value: "3+ Years", label: "of Experience" },
-    { icon: "platforms", value: "Web, Android & iOS", label: "Development" },
-    { icon: "production", value: "Production-Grade", label: "Applications" },
-    { icon: "ownership", value: "End-to-End", label: "Feature Development" },
+    { icon: "experience", value: "3+ Years", label: "Professional Development Experience" },
+    { icon: "platforms", value: "Android, iOS & Web", label: "Cross-platform Development" },
+    { icon: "production", value: "Fintech & Enterprise", label: "Production Application Experience" },
+    { icon: "ownership", value: "React Native & React", label: "Core Specialization" },
   ] satisfies Highlight[],
   education: [
     {
@@ -125,9 +124,16 @@ export const portfolio = {
     email: "mvdeepali2001@gmail.com",
     // Served from public/resume/.
     resumeUrl: "/resume/Deepali_MV_Resume.pdf",
-    location: "Bengaluru, India — Open to remote opportunities.",
     linkedin: "https://www.linkedin.com/in/deepali-m-v-07-/",
     github: "https://github.com/DeepaliGowda",
+    description:
+      "I'm currently exploring opportunities in React Native and Frontend Engineering, where I can contribute to meaningful products, solve real-world technical challenges and continue growing as an engineer.",
+    preferredRoles: ["React Native Developer", "Mobile Application Developer", "Frontend Developer"],
+    /**
+     * Optional, e.g. "30 days". Leave undefined to show nothing: don't publish a notice period
+     * or joining date until it is confirmed.
+     */
+    noticePeriod: undefined as string | undefined,
   },
   socials: [
     { label: "GitHub", href: "https://github.com/DeepaliGowda" },

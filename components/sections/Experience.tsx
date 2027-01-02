@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { experience, experienceIntro } from "@/data/experience";
+import { experience } from "@/data/experience";
 import { cn } from "@/lib/utils";
 import { ExperienceContributions } from "./ExperienceContributions";
 
@@ -11,7 +11,6 @@ export function Experience() {
     <Section id="experience" divider labelledBy="experience-title">
       <div className="grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-16">
         <SectionHeading id="experience-title" eyebrow="02 / Experience" title="My professional journey." />
-        <p className="text-[0.9375rem] text-muted md:max-w-md md:justify-self-end">{experienceIntro}</p>
       </div>
 
       <ol className="mt-14 flex flex-col gap-16 md:mt-20 md:gap-24">
