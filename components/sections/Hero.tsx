@@ -35,7 +35,6 @@ export function Hero() {
             style={delay(100)}
           >
             {hero.heading}
-            <em className="mt-1 block">{hero.accent}</em>
           </h1>
 
           <p className="reveal eyebrow mt-7 uppercase tracking-[0.12em]" style={delay(200)}>
