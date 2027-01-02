@@ -1,10 +1,13 @@
 import { Container } from "@/components/layout/Container";
-import { HeroDeviceScene } from "@/components/mockups/HeroDeviceScene";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { portfolio } from "@/data/portfolio";
 
 const { hero } = portfolio;
+
+/** Opaque in the middle, fully transparent at the edges: the image melts into the page. */
+const FADE = "radial-gradient(ellipse 54% 52% at 50% 50%, #000 42%, rgb(0 0 0 / 0.55) 70%, transparent 100%)";
 
 export function Hero() {
   return (
@@ -49,9 +52,18 @@ export function Hero() {
           <SocialLinks className="-ml-3 mt-4" />
         </div>
 
-        {/* Interactive device mockup */}
-        <div className="min-w-0">
-          <HeroDeviceScene />
+        {/* Portrait: edges fade into the page background, so there is no frame or border */}
+        <div className="mx-auto w-full max-w-[20rem] min-w-0 sm:max-w-[24rem] lg:max-w-[27rem] lg:justify-self-center">
+          <Image
+            src="/assets/hero/deepali.webp"
+            alt="Illustration of Deepali waving from her desk, with a laptop and floating code and interface windows behind her."
+            width={864}
+            height={1152}
+            priority
+            sizes="(min-width: 1024px) 432px, (min-width: 640px) 384px, 320px"
+            className="h-auto w-full select-none"
+            style={{ maskImage: FADE, WebkitMaskImage: FADE }}
+          />
         </div>
       </Container>
     </section>
