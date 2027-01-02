@@ -23,7 +23,7 @@ export function CaseStudySection({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-reveal grid scroll-mt-32 gap-5 border-t border-line pt-10 md:grid-cols-[13rem_1fr] md:gap-12 lg:grid-cols-[16rem_1fr]"
+      className="grid scroll-mt-32 gap-5 border-t border-line pt-10 md:grid-cols-[13rem_1fr] md:gap-12 lg:grid-cols-[16rem_1fr]"
     >
       <div>
         <h2 id={`${id}-title`} className="text-[1.5rem] leading-tight md:text-[1.75rem]">
@@ -68,13 +68,7 @@ export function DashList({ items, columns = false }: { items: string[]; columns?
 }
 
 /** Minimal facts strip — thin dividers, no cards. */
-export function InfoStrip({
-  items,
-  stack,
-}: {
-  items: { label: string; value: string }[];
-  stack: string[];
-}) {
+export function InfoStrip({ items }: { items: { label: string; value: string }[] }) {
   return (
     <div className="border-y border-line">
       <dl className="grid grid-cols-2 gap-x-6 gap-y-6 py-7 md:grid-cols-4 md:gap-x-0 md:divide-x md:divide-line">
@@ -85,17 +79,20 @@ export function InfoStrip({
           </div>
         ))}
       </dl>
-      <div className="border-t border-line py-6">
-        <p className="eyebrow">Core technologies</p>
-        <ul aria-label="Core technologies" className="mt-3 flex flex-wrap gap-2">
-          {stack.map((tech) => (
-            <li key={tech} className="chip">
-              {tech}
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
+  );
+}
+
+/** Technology chips for the closing "Technology stack" section. */
+export function StackList({ stack }: { stack: string[] }) {
+  return (
+    <ul aria-label="Technology stack" className="flex flex-wrap gap-2">
+      {stack.map((tech) => (
+        <li key={tech} className="chip">
+          {tech}
+        </li>
+      ))}
+    </ul>
   );
 }
 

@@ -220,7 +220,7 @@
    Scene design size: 560 × 704 (phone 300 × 616 standing on a 520px pedestal).
    --------------------------------------------------------------------------- */
 .hero-scene {
-  --ps: 0.8;
+  --ps: 0.62;
   position: relative;
   width: calc(var(--ps) * 560px);
   height: calc(var(--ps) * 704px);
@@ -230,27 +230,27 @@
 }
 @media (min-width: 640px) {
   .hero-scene {
-    --ps: 0.9;
+    --ps: 0.7;
   }
 }
 @media (min-width: 768px) {
   .hero-scene {
-    --ps: 1;
+    --ps: 0.76;
   }
 }
 @media (min-width: 1024px) {
   .hero-scene {
-    --ps: 0.76;
+    --ps: 0.62;
   }
 }
 @media (min-width: 1280px) {
   .hero-scene {
-    --ps: 0.94;
+    --ps: 0.7;
   }
 }
 @media (min-width: 1536px) {
   .hero-scene {
-    --ps: 1;
+    --ps: 0.76;
   }
 }
 
@@ -447,19 +447,39 @@
   transform-origin: 0 0;
 }
 
-@keyframes project-enter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+/* Card thumbnail: sized so the 640 × 420 box fits a 3 / 2 / 1-column card at each width */
+.project-visual-thumb {
+  --ps: 0.5;
+}
+@media (min-width: 480px) {
+  .project-visual-thumb {
+    --ps: 0.66;
   }
 }
-.project-enter {
-  animation: project-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--enter-delay, 0ms);
+@media (min-width: 640px) {
+  .project-visual-thumb {
+    --ps: 0.85;
+  }
+}
+@media (min-width: 768px) {
+  .project-visual-thumb {
+    --ps: 0.5;
+  }
+}
+@media (min-width: 1024px) {
+  .project-visual-thumb {
+    --ps: 0.4;
+  }
+}
+@media (min-width: 1280px) {
+  .project-visual-thumb {
+    --ps: 0.52;
+  }
+}
+@media (min-width: 1536px) {
+  .project-visual-thumb {
+    --ps: 0.58;
+  }
 }
 
 /* Larger variant of the project visual, used on case-study pages */

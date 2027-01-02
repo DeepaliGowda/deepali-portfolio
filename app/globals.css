@@ -23,7 +23,7 @@
   /* Fluid spacing system */
   --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 1.5rem); /* mobile 20–24 */
   --content-max: 1280px;
-  --section-y: clamp(4rem, 2.6rem + 5.6vw, 6rem); /* mobile 64–80 → tablet */
+  --section-y: clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem); /* mobile 40–56 */
 
   color-scheme: light;
 }
@@ -31,14 +31,14 @@
 @media (min-width: 768px) {
   :root {
     --gutter: clamp(2rem, 0.5rem + 3.5vw, 3rem); /* tablet 32–48 */
-    --section-y: clamp(6.25rem, 4rem + 4vw, 7.5rem);
+    --section-y: clamp(3.5rem, 2.8rem + 1.6vw, 4.25rem);
   }
 }
 
 @media (min-width: 1100px) {
   :root {
     --gutter: clamp(4rem, 1rem + 4.2vw, 6rem); /* desktop 64–96 */
-    --section-y: clamp(7.5rem, 5rem + 3vw, 8.75rem); /* 120–140 */
+    --section-y: clamp(4rem, 3rem + 1.4vw, 4.75rem); /* 64–76 */
   }
 }
 
@@ -85,7 +85,7 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 5rem; /* room for the sticky nav added later */
+    scroll-padding-top: 4rem; /* room for the sticky nav */
   }
 
   body {
@@ -111,12 +111,12 @@
   }
 
   h1 {
-    font-size: clamp(2.5rem, 1.7rem + 3.6vw, 4.25rem);
+    font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
     line-height: 1.08;
     letter-spacing: -0.015em;
   }
   h2 {
-    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
     line-height: 1.12;
     letter-spacing: -0.01em;
   }
@@ -182,7 +182,7 @@
    Reusable component classes
    ------------------------------------------------------------------------- */
 @layer components {
-  /* Small numbered section label, e.g. "01 / About" */
+  /* Small mono label */
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -192,8 +192,8 @@
   }
 
   .lead {
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-    line-height: 1.75;
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+    line-height: 1.65;
     color: var(--muted);
   }
 
@@ -308,35 +308,6 @@
   animation: menu-enter 0.25s ease-out;
 }
 
-/* Subtle staggered entrance for hero content (collapsed by the reduced-motion rule) */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.reveal {
-  animation: reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--reveal-delay, 0ms);
-}
-
-/* Scroll-triggered reveal: pure CSS, progressive enhancement (content is simply visible
-   in browsers without scroll-driven animations, and for reduced-motion users). */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      /* --i staggers siblings by shifting where each one's reveal starts */
-      animation-range: entry calc(var(--i, 0) * 8%) entry calc(40% + var(--i, 0) * 8%);
-    }
-  }
-}
-
 /* Gentle theme cross-fade on structural surfaces only (components keep their own transitions).
    Suppressed for reduced motion by the global rule above. */
 body,
@@ -361,9 +332,3 @@ article {
   }
 }
 
-@media print {
-  .scroll-reveal,
-  .reveal {
-    animation: none !important;
-  }
-}

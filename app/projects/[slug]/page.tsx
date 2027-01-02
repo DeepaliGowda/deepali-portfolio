@@ -13,6 +13,7 @@ import {
   DashList,
   InfoStrip,
   Prose,
+  StackList,
 } from "@/components/projects/CaseStudyBlocks";
 import { CaseStudyNav } from "@/components/projects/CaseStudyNav";
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
@@ -87,16 +88,16 @@ async function CaseStudy({ params }: { params: Promise<Params> }) {
   ].filter((i): i is { label: string; value: string } => i !== null);
 
   // Sections render only when they have content. Order follows the case-study structure.
+  const hasDecisions = Boolean(cs.solution?.length || architecture || performance?.length);
   const sections = [
-    cs.overview?.length && { id: "overview", title: "Overview" },
-    cs.problem && { id: "problem", title: "The problem" },
-    cs.solution?.length && { id: "solution", title: "The solution" },
-    cs.contributions?.length && { id: "contributions", title: "My contributions" },
+    cs.overview?.length && { id: "overview", title: "Project overview" },
+    cs.problem && { id: "problem", title: "Problem statement" },
+    cs.contributions?.length && { id: "contributions", title: "My role & responsibilities" },
     cs.features?.length && { id: "features", title: "Key features" },
-    architecture && { id: "architecture", title: "Technical architecture" },
+    hasDecisions && { id: "architecture", title: "Architecture & decisions" },
     cs.challenges?.length && { id: "challenges", title: "Challenges & solutions" },
-    performance?.length && { id: "performance", title: "Performance" },
-    cs.outcomes?.length && { id: "outcomes", title: "Outcomes & learnings" },
+    cs.outcomes?.length && { id: "outcomes", title: "Results & learnings" },
+    { id: "stack", title: "Technology stack" },
   ].filter(Boolean) as { id: string; title: string }[];
 
   return (
@@ -104,7 +105,7 @@ async function CaseStudy({ params }: { params: Promise<Params> }) {
       {/* Introduction */}
       <Section className="pb-10 pt-10 md:pb-14 md:pt-14" labelledBy="case-title">
         <Link
-          href="/#projects"
+          href="/projects"
           className="link-arrow -ml-1 min-h-11 px-1 text-muted no-underline hover:text-ink"
         >
           <ArrowLeft className="size-4" aria-hidden /> Back to projects
@@ -133,7 +134,7 @@ async function CaseStudy({ params }: { params: Promise<Params> }) {
         ) : null}
 
         <div className="mt-12">
-          <InfoStrip items={info} stack={stack} />
+          <InfoStrip items={info} />
         </div>
       </Section>
 
@@ -157,13 +158,13 @@ async function CaseStudy({ params }: { params: Promise<Params> }) {
           </div>
           <div className="mt-10 flex flex-col gap-14 md:gap-20 xl:col-start-1 xl:row-start-1 xl:mt-0">
             {cs.overview?.length ? (
-              <CaseStudySection id="overview" title="Overview">
+              <CaseStudySection id="overview" title="Project overview">
                 <Prose paragraphs={cs.overview} />
               </CaseStudySection>
             ) : null}
 
             {cs.problem ? (
-              <CaseStudySection id="problem" title="The problem">
+              <CaseStudySection id="problem" title="Problem statement">
                 {cs.problem.intro?.length ? <Prose paragraphs={cs.problem.intro} /> : null}
                 {cs.problem.points?.length ? (
                   <div className="mt-5">
@@ -173,14 +174,9 @@ async function CaseStudy({ params }: { params: Promise<Params> }) {
               </CaseStudySection>
             ) : null}
 
-            {cs.solution?.length ? (
-              <CaseStudySection id="solution" title="The solution">
-                <Prose paragraphs={cs.solution} />
-              </CaseStudySection>
-            ) : null}
-
             {cs.contributions?.length ? (
-              <CaseStudySection id="contributions" title="My contributions" wide>
+              <CaseStudySection id="contributions" title="My role & responsibilities" wide>
+                <p className="mb-5 text-muted">{cs.info.role}</p>
                 <ContributionList items={cs.contributions} />
               </CaseStudySection>
             ) : null}
@@ -191,9 +187,23 @@ async function CaseStudy({ params }: { params: Promise<Params> }) {
               </CaseStudySection>
             ) : null}
 
-            {architecture ? (
-              <CaseStudySection id="architecture" title="Technical architecture" wide draft={architectureIsDraft}>
-                <ArchitectureDiagram architecture={architecture} />
+            {hasDecisions ? (
+              <CaseStudySection
+                id="architecture"
+                title="Architecture & decisions"
+                wide
+                draft={architectureIsDraft || performanceIsDraft}
+              >
+                <div className="space-y-10">
+                  {cs.solution?.length ? <Prose paragraphs={cs.solution} className="max-w-3xl" /> : null}
+                  {architecture ? <ArchitectureDiagram architecture={architecture} /> : null}
+                  {performance?.length ? (
+                    <div className="max-w-3xl">
+                      <h3 className="eyebrow mb-3">Performance</h3>
+                      <DashList items={performance} />
+                    </div>
+                  ) : null}
+                </div>
               </CaseStudySection>
             ) : null}
 
@@ -203,17 +213,15 @@ async function CaseStudy({ params }: { params: Promise<Params> }) {
               </CaseStudySection>
             ) : null}
 
-            {performance?.length ? (
-              <CaseStudySection id="performance" title="Performance" draft={performanceIsDraft}>
-                <DashList items={performance} />
-              </CaseStudySection>
-            ) : null}
-
             {cs.outcomes?.length ? (
-              <CaseStudySection id="outcomes" title="Outcomes & learnings">
+              <CaseStudySection id="outcomes" title="Results & learnings">
                 <Prose paragraphs={cs.outcomes} />
               </CaseStudySection>
             ) : null}
+
+            <CaseStudySection id="stack" title="Technology stack">
+              <StackList stack={stack} />
+            </CaseStudySection>
           </div>
         </div>
       </Section>
@@ -239,7 +247,7 @@ async function CaseStudy({ params }: { params: Promise<Params> }) {
           </span>
         </Link>
         <p className="mt-10">
-          <Link href="/#projects" className="link-arrow">
+          <Link href="/projects" className="link-arrow">
             <ArrowLeft className="size-4" aria-hidden /> All projects
           </Link>
         </p>

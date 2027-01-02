@@ -1,63 +1,28 @@
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { levelLabels, skillCategories } from "@/data/skills";
-import { CoreStack } from "./CoreStack";
-import { LevelMarker, SkillCategory } from "./SkillCategory";
-import { SkillsDisclosure } from "./SkillsDisclosure";
+import { TechIcon } from "@/components/ui/TechIcon";
+import { skillGroups } from "@/data/skills";
 
 export function Skills() {
-  const initial = skillCategories.filter((c) => c.initial);
-  const rest = skillCategories.filter((c) => !c.initial);
-
   return (
     <Section id="skills" divider labelledBy="skills-title">
-      <div className="grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-16">
-        <SectionHeading
-          id="skills-title"
-          eyebrow="05 / Technical Skills"
-          title={
-            <>
-              The tools behind <em>my work.</em>
-            </>
-          }
-        />
-        <p className="text-[0.9375rem] text-muted md:max-w-md md:justify-self-end">
-          A carefully chosen toolkit for building reliable, scalable and high-performance digital
-          experiences across mobile and web platforms.
-        </p>
-      </div>
+      <SectionHeading id="skills-title" title="Technical Skills" />
 
-      <div className="mt-14 md:mt-20">
-        <CoreStack />
-      </div>
-
-      {/* Legend: how each technology is classified */}
-      <ul className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-2 text-[0.8125rem] text-muted md:mt-24">
-        {(["core", "practical", "familiar"] as const).map((level) => (
-          <li key={level} className="inline-flex items-center gap-2">
-            <LevelMarker level={level} />
-            <span>
-              <span className="text-ink">{levelLabels[level].label}</span> — {levelLabels[level].description}
-            </span>
+      <ul className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+        {skillGroups.map((group) => (
+          <li key={group.id}>
+            <h3 className="eyebrow uppercase tracking-[0.1em]">{group.title}</h3>
+            <ul aria-label={group.title} className="mt-3 flex flex-wrap gap-2">
+              {group.skills.map((skill) => (
+                <li key={skill.name} className="chip gap-1.5 py-1.5">
+                  <TechIcon name={skill.icon} className="size-3.5 text-action" />
+                  {skill.name}
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>
-
-      <div className="mt-8 grid md:grid-cols-2 md:gap-x-16">
-        {initial.map((category, i) => (
-          <SkillCategory key={category.id} category={category} wide={i === 2} />
-        ))}
-      </div>
-
-      <div className="mt-10">
-        <SkillsDisclosure count={rest.length}>
-          <div className="grid md:grid-cols-2 md:gap-x-16">
-            {rest.map((category) => (
-              <SkillCategory key={category.id} category={category} />
-            ))}
-          </div>
-        </SkillsDisclosure>
-      </div>
     </Section>
   );
 }
